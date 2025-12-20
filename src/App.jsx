@@ -1,22 +1,18 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Categories from "./components/Categories";
-import ProductFeature from "./components/ProductFeature"
-import Footer from "./components/Footer";
+import {BrowserRouter, Routes, Route} from "react-router-dom";
+import Home from "./pages/Home";
+import Gifts from "./pages/Gifts";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <div className="pt-20">
-        {/* Page content will go here */}
-      </div>
-      <Hero />
-      <Categories />
-      <ProductFeature />
-      <Footer />
-    </>
-  );
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/gifts" element={<Gifts />} />
+        <Route path="/cart" element={<Cart />} />
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App;
